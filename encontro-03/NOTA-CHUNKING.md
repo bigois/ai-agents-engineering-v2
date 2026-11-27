@@ -1,6 +1,8 @@
-# Nota de chunking · Equipe: ____________
+# Nota de chunking · Grupo 06
 
-Caso: (X) Aurora  ( ) domínio próprio: ____________
+**Integrantes:** Kayla Viana (RA 374422), Christopher Silva (RA 372721), Dankann Weissmuller (RA 373187), Guilherme Bigois (RA 375698)
+
+Caso: Aurora Tecnologia.
 
 ## 1. O que adotamos
 
@@ -24,6 +26,12 @@ Formato: achou/casos (contaminados), com k=3, nos 16 casos que têm resposta.
 Escolhemos a última linha. A mudança que mais pesou foi `só vigente`: os casos de conflito foram de 1/3 para 3/3 e os contaminados caíram de 3 para 0. O chunking por estrutura, sozinho, não aumentou o "achou" (14/16 contra 15/16 da base), mas reduziu os contaminados de 5 para 3, e a base de 400 caracteres contaminou 5 casos. A busca híbrida, sozinha, piorou o conflito (1/3) e o total (13/16), e só ficou boa depois do filtro de vigência. `só oficial` não mudou o placar nestes casos (a mesma linha, 15/16 e 0 contaminados). Mantivemos o filtro porque ele custa pouco e a wiki tem uma página com autoridade "resumo".
 
 Fora do notebook, rodamos a configuração escolhida com outros valores de k: com k=1, 13/16 e 2 contaminados; com k=5, 16/16 e 0 contaminados. Ficamos em k=3 por ser o valor da tabela, mas com k=5 o caso N5 também é encontrado.
+
+**Critério de reavaliação:** manter k=3 como referência de custo e contexto. Testar k=5
+nos casos de roubo, políticas conflitantes e perguntas sem resposta em uma próxima
+avaliação do agente. Adotar k=5 se a melhora de recuperação em N5 virar resposta
+correta com fonte, sem reintroduzir trechos obsoletos ou respostas em S1–S3.
+O 16/16 observado mede recuperação, ainda sem medir o efeito na geração.
 
 ## 3. O que ela não resolve
 
