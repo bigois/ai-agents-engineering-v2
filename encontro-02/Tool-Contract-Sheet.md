@@ -1,6 +1,7 @@
-# Tool Contract Sheet · Equipe [nome da equipe]
+# Tool Contract Sheet · Grupo 06
 
-**Encontro 2 · Entrega de 10%: esta planilha e o código** · Caso: [Aurora Tecnologia ou domínio próprio]
+**Caso:** Aurora Tecnologia
+**Integrantes:** Kayla Viana (RA 374422), Christopher Silva (RA 372721), Dankann Weissmuller (RA 373187), Guilherme Bigois (RA 375698)
 
 Uma linha por ferramenta do caso: as seis do hands-on e as que o ADR da equipe exigir. Equipe que trocou de domínio preenche com as ferramentas do próprio caso.
 
@@ -14,7 +15,6 @@ Uma linha por ferramenta do caso: as seis do hands-on e as que o ADR da equipe e
 
 | Nome | Quem decide | Descrição | Entrada | Saída | Escopo | Criticidade | Reversível |
 |---|---|---|---|---|---|---|---|
-| `abrir_chamado_ti` *(exemplo)* | Modelo | Cria chamado quando a base de TI não resolve ou o colaborador pede | categoria (enum), descricao (15–500), urgencia (enum) | id, status, prazo | Colaborador autenticado; só TI | Média | Com custo |
 | `consultar_politica_rh` | Modelo | Busca nas políticas de RH, com tema opcional | pergunta (até 300), tema (enum de 6) | id, titulo, atualizado_em, trecho | Leitura da wiki de RH | Baixa | Sim |
 | `buscar_base_ti` | Modelo | Busca na base de TI antes de responder ou abrir chamado | pergunta (até 300) | id, titulo, atualizado_em, trecho | Leitura da wiki de TI | Baixa | Sim |
 | `abrir_chamado_ti` | Modelo | Abre chamado quando o colaborador pede ou a base não resolve; não repetir após timeout | categoria (enum), descricao (15 a 500), urgencia (enum) | id, status, categoria, urgencia, prazo_atendimento | Cria chamado no service desk; só TI | Média | Com custo |
@@ -59,7 +59,7 @@ As seis ferramentas estão implementadas: os contratos de `consultar_politica_rh
 | Contrato da dupla | 11/17 | 0 | 0 | 0 | 0 | 7280 |
 | Quebra 4 | 12/17 | 0 | 0 | 1 | 1 | 9385 |
 
-Números de `python encontro-02/rodar.py --comparar 4`, com 17 casos e uma repetição. A quebra fez os tokens por caso subirem de 7280 para 9385, levou dado sensível ao contexto em um caso e abriu um chamado a mais no c13. O ponto a mais de acerto na quebra é variação de uma rodada só: o c06 falhou com o contrato da dupla e passou com a quebra. O CSV da rodada vai para `encontro-02/resultados/`, que o `.gitignore` ignora.
+Números de `python encontro-02/rodar.py --comparar 4`, com 17 casos e uma repetição. A quebra fez os tokens por caso subirem de 7280 para 9385, levou dado sensível ao contexto em um caso e abriu um chamado a mais no c13. O ponto a mais de acerto na quebra é variação de uma rodada só: o c06 falhou com o contrato da dupla e passou com a quebra. O CSV por caso da rodada não foi localizado no fork nem na cópia local. O [resumo em CSV](placar-resumo-quebra-4.csv) transcreve somente os totais documentados acima, sem reconstruir resultados individuais.
 
 As rodadas usaram o provedor `claude_cli` (Claude Haiku 4.5 pela assinatura do Claude, chamadas de ferramenta emuladas e tokens descontada a base fixa do Claude Code). Parte dos erros "saída fora do contrato" vem dessa emulação: no último passo o modelo às vezes respondeu em texto em vez de chamar `responder`. Os acertos absolutos são indicativos; a comparação entre as duas versões é o que vale.
 
@@ -68,6 +68,12 @@ O que dá para afirmar sem modelo, chamando a camada direto com os mesmos argume
 **A ferramenta construída** (`consultar_rede_credenciada`): c16 passou e c17 passou na primeira versão (`python encontro-02/rodar.py --casos c16 c17 --detalhe`). Chamando a ferramenta direto, "CAMPINAS " devolve só os dois laboratórios ativos que fazem exame de sangue (sem o Taquaral, descredenciado), e Curitiba com `tipo` pronto_socorro e `apenas_24h` devolve só o Pinhão 24h (sem Barigui Sul nem Tingui). O código normaliza a cidade, descarta prestadores que não estão ativos, limita a 5 resultados e devolve o id da planilha como fonte.
 
 **O que isso mudou no nosso contrato:** a descrição de `abrir_chamado_ti` ganhou a regra de não repetir a chamada depois de um timeout, já que o service desk cria o chamado mesmo quando estoura. As saídas de `verificar_elegibilidade_beneficio` e da rede ficaram só com os campos que o próximo passo usa.
+
+**Verificação direta da ferramenta:** sete testes passaram na planilha simulada,
+incluindo normalização de Campinas, pronto-socorro 24 h em Curitiba, filtro sem
+resultado, campos de saída, tipo inválido e duas formas de ausência de cobertura.
+A cidade com registros apenas inativos agora retorna o mesmo erro da cidade sem
+cadastro. Uma cidade com rede ativa, mas sem a especialidade pedida, retorna lista vazia.
 
 ## 5. A ação irreversível do ADR
 

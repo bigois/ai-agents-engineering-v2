@@ -97,19 +97,18 @@ def consultar_rede_credenciada(cidade: str, tipo: str | None = None, especialida
     if tipo is not None and tipo not in TIPOS:
         raise ErroDeFerramenta("tipo_invalido", "'tipo' não é um valor aceito.", recebido=tipo,
                                aceitos=list(TIPOS), como_corrigir="repita com um dos tipos aceitos ou sem tipo")
-    linhas = _linhas_como_dicts()
-    na_cidade = [l for l in linhas if normalizar(l["cidade"]) == normalizar(cidade)]
-    if not na_cidade:
+    ativos = [l for l in _linhas_como_dicts() if normalizar(l["situacao"]) == "ativo"]
+    cidade_normalizada = normalizar(cidade)
+    achados = [l for l in ativos if normalizar(l["cidade"]) == cidade_normalizada]
+    if not achados:
         grafias = {}
-        for l in linhas:
-            if normalizar(l["situacao"]) == "ativo":
-                grafias.setdefault(normalizar(l["cidade"]), []).append(l["cidade"].strip().title())
+        for linha in ativos:
+            grafias.setdefault(normalizar(linha["cidade"]), []).append(linha["cidade"].strip().title())
         cidades = sorted(max(v) for v in grafias.values())
         raise ErroDeFerramenta("cidade_sem_prestador", "A rede não tem prestador nessa cidade.", recebido=cidade,
                                aceitos=cidades, recuperavel=False,
                                como_corrigir="diga ao colaborador que a rede não cobre essa cidade")
 
-    achados = [l for l in na_cidade if normalizar(l["situacao"]) == "ativo"]
     if tipo:
         achados = [l for l in achados if normalizar(l["tipo"]) == TIPOS[tipo]]
     if especialidade:
@@ -135,7 +134,7 @@ CONTRATO = {
     "descricao": (
         "Consulta a planilha da rede credenciada do plano de saúde da Aurora: hospitais, laboratórios, "
         "clínicas e prontos-socorros que atendem pelo plano, por cidade. Devolve só prestadores ativos, com "
-        "nome, tipo, especialidades, endereço, telefone e se atende 24 horas. O id devolvido "
+        "nome, tipo, especialidades, cidade, UF, bairro, telefone e atendimento 24 horas. O id devolvido "
         "(planilha-rede-credenciada) é a fonte a citar. Use quando o colaborador perguntar onde ou se um tipo "
         "de prestador atende pelo plano. Não use para regras do plano (coparticipação, carência, valores): "
         "isso é consultar_regra_beneficio. Se a cidade não tiver prestador, a ferramenta devolve as cidades "
