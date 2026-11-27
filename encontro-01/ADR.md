@@ -1,7 +1,7 @@
-# Agent Decision Record — [nome da equipe]
+# Agent Decision Record — Grupo 06
 
 **Caso:** Dúvidas Internas do Colaborador (Aurora Tecnologia)
-**Data:** [data] · **Integrantes:** [nomes]
+**Registro inicial no Git:** 11/11/2026 · **Integrantes:** Kayla Viana (RA 374422), Christopher Silva (RA 372721), Dankann Weissmuller (RA 373187), Guilherme Bigois (RA 375698)
 **Status:** proposta
 
 ## 1. Contexto
@@ -25,6 +25,15 @@ Por pergunta, A gasta cerca de 3.300 tokens de entrada numa única chamada. B ga
 **Onde cada uma errou, e por quê:** B errou os mesmos três casos nas duas rodadas. No c05 (ambíguo) e no c10 (multi-passo) escalou para o RH: o classificador escolhe um único tema, e a resposta estava em outro tema ou em dois. No c07 (conflito) respondeu quando devia dizer `nao_sei`, porque só viu os documentos de um tema e não encontrou a contradição. A errou o c07 numa das rodadas: tinha os dois documentos em mãos e mesmo assim respondeu, em vez de apontar a contradição. C errou o c07 numa rodada com uma saída fora do contrato. O c07 é o caso instável: nenhuma arquitetura acertou nas duas rodadas.
 
 Uma ressalva sobre a origem dos números: as rodadas de B e C usaram a solução de referência dos TODOs. A implementação da própria equipe está no repositório, mas não foi medida, porque a conta da API ficou sem crédito. A só tem a versão pronta, então seus números não dependem disso.
+
+### Verificação local da implementação da equipe
+
+Foram verificados seis cenários com respostas controladas no lugar do provedor:
+B encaminhou elegibilidade e categoria inválida, e respondeu «não sei» quando a
+busca voltou vazia. C concluiu uma consulta devolvendo a fonte, encaminhou ao RH
+quando solicitado e encerrou no limite de seis passos. A verificação cobre os
+caminhos do código. Os números de qualidade, custo e latência da tabela continuam
+sendo os das rodadas de referência.
 
 ## 3. Decisão
 
