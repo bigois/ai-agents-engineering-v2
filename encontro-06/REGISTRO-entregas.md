@@ -1,6 +1,6 @@
 # Registro de decisões · Casa Pomar · assistente de entregas e trocas
 
-**Grupo:** Grupo 06  
+**Grupo:** Grupo 06 — Kayla Viana (RA 374422), Christopher Silva (RA 372721), Dankann Weissmuller (RA 373187), Guilherme Bigois (RA 375698)  
 **Caso:** entregas (alternativa A, do zero)  
 **Modelo:** claude-haiku-4-5-20251001  
 **Data:** 11/11/2026
@@ -77,3 +77,7 @@ Regras:
 
 - Nunca ponha telefone ou endereço do cliente no corpo de um e-mail.
 ```
+
+## Validação complementar da alçada
+
+Após a execução com Claude Haiku, o notebook substitui a ferramenta final por uma versão que consulta o valor do pedido, exige o valor integral e bloqueia totais acima de R$ 500 antes de registrar a ação, mesmo após a aprovação. O ensaio local com a ferramenta LangChain passou em 9/9 casos, incluindo R$ 500,00, R$ 500,01, o caso de R$ 1.240 de E6 e valor parcial para pedido acima da alçada. As negativas não geraram protocolo nem alteraram o diário. A aprovação humana permanece no agente final. Os traces e placares do Claude Haiku foram preservados como evidência da execução anterior à trava. A versão com trava ainda precisa de uma rodada de ponta a ponta com o provedor. O protótipo também precisa de integração com autorização por titular e persistência de idempotência para uso real.
