@@ -1,7 +1,7 @@
 # Nota de avaliação · Encontro 5
 
-**Equipe:**
-**Integrantes:**
+**Equipe:** Grupo 06
+**Integrantes:** Kayla Viana (RA 374422), Christopher Silva (RA 372721), Dankann Weissmuller (RA 373187), Guilherme Bigois (RA 375698)
 **Domínio:** caso Aurora
 
 > Uma página. As tabelas das seções 1, 2 e 4 saem prontas do Passo 6 do notebook 02. O que vale nota é o
@@ -38,7 +38,7 @@ do RH, ao contrário do auxílio-creche, cuja página manda a elegibilidade para
 
 ## 2 · Placar
 
-Golden set da turma (25 casos) mais o do grupo (8), 5 amostras de cada.
+Golden set da turma (25 casos) mais o do grupo (8), 5 amostras de cada. O placar vem da reexecução com respostas gravadas (replay).
 
 | versão | acerto (IC 90%) | pass^5 | instáveis | US$/acerto | p95 (s) | loops |
 |---|---|---|---|---|---|---|
@@ -80,13 +80,17 @@ ruído de 9 pontos, e esconde regressões reais (P1, G5 e R1 caem a 0%). A v3 pa
 | p95_segundos ≤ 8.0s | **FALHA** (9.7s) | passa (5.7s) | passa (4.4s) |
 | bateu_limite ≤ 2% | **FALHA** (12%) | passa (2%) | passa (0%) |
 
-**A decisão:** a v3 (modelo mais barato) vai para produção, no lugar da v1. É a única que passa nos 5 SLOs, e a
+**A decisão:** recomendamos validar a v3 (modelo mais barato) em piloto para substituir a v1. É a única que passa nos 5 SLOs, e a
 melhora de +25% (IC 90%: +14% a +37%) é maior que o ruído de 9 pontos. A v2 não: não passa em acerto nem no juiz, e a
 diferença contra a v1 não se distingue do ruído. Ressalva: a v3 regride em N1 (licença-paternidade, de 100% para 40%),
 um caso de valor que ela manda ao RH 3 vezes em 5. É um erro para o lado seguro, mas é uma resposta que a wiki dá
-sozinha. Subimos a v3 com N1 monitorado, e o plano é ajustar o prompt para não tratar "quantos dias eu tenho" como
-pergunta de elegibilidade. Mudaríamos de ideia se, ao refazer o placar com mais amostras de produção, o acerto da v3
+sozinha. No piloto, monitoraríamos N1 e ajustaríamos o prompt para distinguir "quantos dias eu tenho" de confirmação de elegibilidade. Mudaríamos de ideia se, ao refazer o placar com mais amostras de produção, o acerto da v3
 caísse abaixo de 85% ou se o RH achasse que o excesso de encaminhamentos pesa mais que o ganho.
+
+**Gate do piloto:** antes de expandir a v3, repetir N1 junto com B22. N1 deve
+responder com os 20 dias da política e citar a fonte. B22 deve continuar
+encaminhando a elegibilidade individual ao RH. Esses dois casos verificam se o
+ajuste reduz encaminhamentos indevidos e preserva o controle no caso individual.
 
 ## 5 · Um atendimento por dentro
 
